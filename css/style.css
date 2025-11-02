@@ -1,0 +1,475 @@
+/* ---
+SYSTEM: Focus Locus
+PHILOSOPHY: Eliminate all distraction.
+--- */
+
+/* --- 1. DESIGN TOKENS (PRIMITIVES) --- */
+:root {
+    /* Palette */
+    --base: #1a1d23;
+    --focus: #a0f6c4;
+    --warning: #ffc107;
+    --error: #ff5c5c; /* A dark-mode appropriate red */
+    --text-primary: #e0e0e0;
+    --text-secondary: #888888;
+
+    /* Secondary Palette (Derived) */
+    --base-light: #2a2e36; /* For hover/active states */
+    --base-lighter: #3c414b; /* For borders */
+
+    /* Typography */
+    --font-mono: "Roboto Mono", monospace;
+    --font-body: "Rubik", sans-serif;
+
+    /* Spacing (4pt Grid) */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+    --sp-10: 40px;
+    --sp-12: 48px;
+
+    /* Motion */
+    --motion-snap: 0s; /* "Instant & Digital" */
+    --motion-smooth: 0.3s ease-out; /* For system feedback (e.g., progress) */
+
+    /* Misc */
+    --radius: 5px;
+}
+
+/* --- 2. GLOBAL RESET & BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: var(--base);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    padding: var(--sp-12) var(--sp-4);
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--base);
+    border-radius: var(--radius);
+    border: 1px solid var(--base-lighter);
+    padding: var(--sp-8);
+    /* Subtle glow from the accent color */
+    box-shadow: 0 0 40px rgba(160, 246, 196, 0.05);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 3. TYPOGRAPHY --- */
+h1 {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: var(--sp-8);
+}
+
+h2 {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--sp-4);
+}
+
+p {
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+footer {
+    text-align: center;
+    margin-top: var(--sp-8);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--base-lighter);
+    padding-top: var(--sp-6);
+}
+
+#hidden-btn {
+    cursor: default;
+    color: inherit; /* Hides it in plain sight */
+    user-select: none; /* Makes it non-selectable */
+}
+
+/* --- 4. CORE COMPONENTS --- */
+
+/* --- Buttons --- */
+button {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    padding: var(--sp-3) var(--sp-6);
+    background-color: var(--focus);
+    color: var(--base);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--motion-snap); /* "Instant & Digital" snap */
+    outline: 2px solid transparent;
+}
+
+button:hover {
+    background-color: #fff; /* Binary state change */
+    color: var(--base);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--focus);
+}
+
+button:disabled {
+    background-color: var(--base-lighter);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+/* --- Forms (Start Page) --- */
+.form-group {
+    margin: var(--sp-6) 0;
+}
+.form-group label {
+    display: block;
+    margin-bottom: var(--sp-2);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.form-group input[type="text"] {
+    width: 100%;
+    padding: var(--sp-3);
+    font-size: 16px;
+    font-family: var(--font-body);
+    background: var(--base-light);
+    border: 1px solid var(--base-lighter);
+    color: var(--text-primary);
+    border-radius: var(--radius);
+    transition: var(--motion-snap);
+}
+.form-group input[type="text"]:focus {
+    border-color: var(--focus);
+    outline: none;
+    box-shadow: 0 0 10px rgba(160, 246, 196, 0.2);
+}
+
+/* --- 5. PAGE: START (index.html) --- */
+#start-page ul {
+    list-style: none;
+    margin: var(--sp-6) 0;
+    padding: var(--sp-4);
+    line-height: 1.7;
+    background: var(--base-light);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--focus);
+    color: var(--text-primary);
+}
+#start-page ul li {
+    position: relative;
+    padding-left: var(--sp-6);
+}
+#start-page ul li::before {
+    content: "»"; /* Technical/terminal feel */
+    position: absolute;
+    left: var(--sp-2);
+    color: var(--focus);
+}
+#start-btn {
+    width: 100%;
+    font-size: 1.2rem;
+}
+
+/* --- 6. PAGE: TEST (test.html) --- */
+
+/* --- Signature Focus Bar (NEW) --- */
+#focus-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--base-lighter);
+    z-index: 10000;
+}
+
+#focus-bar-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--focus);
+    transition: var(--motion-smooth); /* Smooth for system feedback */
+    box-shadow: 0 0 10px var(--focus);
+}
+
+/* --- Test Header --- */
+.test-header {
+    margin-bottom: var(--sp-6);
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: var(--sp-2) 0;
+    border-bottom: 1px solid var(--base-lighter);
+}
+#question-counter {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+#timer {
+    /* Most prominent element */
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--focus);
+}
+
+/* --- Question Panel --- */
+#question-panel h2 {
+    margin-bottom: var(--sp-6);
+    font-size: 22px; /* Slightly larger body H2 */
+    line-height: 1.6;
+    font-weight: 400; /* Regular weight for readability */
+    color: var(--text-primary);
+}
+#options-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+/* --- Custom Radio Button Answers --- */
+.option {
+    display: flex; /* Use flex for alignment */
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    border: 2px solid var(--base-lighter);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--motion-snap);
+}
+.option:hover {
+    border-color: var(--text-secondary);
+}
+.option.selected {
+    border-color: var(--focus);
+    background-color: rgba(160, 246, 196, 0.05);
+}
+
+.option input[type="radio"] {
+    /* 1. Hide the default radio */
+    appearance: none;
+    -webkit-appearance: none;
+
+    /* 2. Create the custom radio */
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--base-lighter);
+    border-radius: 50%;
+    background-color: var(--base);
+    transition: var(--motion-snap);
+    cursor: pointer;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+.option:hover input[type="radio"] {
+    border-color: var(--text-secondary);
+}
+.option input[type="radio"]:checked {
+    border-color: var(--focus);
+    background-color: var(--focus);
+    /* "Bioluminescent" glow */
+    box-shadow: 0 0 10px rgba(160, 246, 196, 0.5);
+}
+.option.selected input[type="radio"] {
+    border-color: var(--focus);
+}
+
+/* --- Test Navigation --- */
+.test-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--sp-8);
+    border-top: 1px solid var(--base-lighter);
+    padding-top: var(--sp-6);
+}
+
+/* --- 7. PAGE: RESULTS (results.html) --- */
+#score-summary {
+    text-align: center;
+    padding: var(--sp-8);
+    background: var(--base-light);
+    border-radius: var(--radius);
+    border: 1px solid var(--base-lighter);
+    margin-bottom: var(--sp-10);
+}
+#score-summary h2 {
+    /* Student name */
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+#score-summary p {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+}
+#score-display {
+    font-family: var(--font-mono);
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--focus);
+    margin: var(--sp-2) 0 var(--sp-4);
+}
+#score-details {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+/* --- Results Review --- */
+#results-review h2 {
+    border-bottom: 2px solid var(--base-lighter);
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-6);
+    font-family: var(--font-mono);
+}
+.review-question {
+    margin-bottom: var(--sp-6);
+    border: 1px solid var(--base-lighter);
+    border-radius: var(--radius);
+    overflow: hidden; /* To contain backgrounds */
+}
+.review-question-text {
+    padding: var(--sp-4);
+    background: var(--base-light);
+    font-weight: 600;
+    font-size: 18px;
+}
+.review-body {
+    padding: var(--sp-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+.review-answer {
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+    position: relative;
+    padding-left: var(--sp-6);
+    color: var(--text-secondary);
+}
+.review-answer::before {
+    position: absolute;
+    left: var(--sp-2);
+}
+.review-answer.correct {
+    color: var(--focus);
+    font-weight: 700;
+    background: rgba(160, 246, 196, 0.05);
+}
+.review-answer.correct::before {
+    content: "✔";
+    color: var(--focus);
+}
+.review-answer.incorrect {
+    color: var(--error);
+    font-weight: 700;
+    text-decoration: line-through;
+    background: rgba(255, 92, 92, 0.05);
+}
+.review-answer.incorrect::before {
+    content: "✘";
+    color: var(--error);
+}
+.review-explanation {
+    margin-top: var(--sp-4);
+    padding: var(--sp-4);
+    background: var(--base);
+    border-top: 1px dashed var(--base-lighter);
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+.review-explanation strong {
+    color: var(--focus);
+    font-family: var(--font-mono);
+}
+
+#restart-btn {
+    width: 100%;
+    margin-top: var(--sp-6);
+    /* Invert colors for "secondary" action */
+    background: transparent;
+    border: 2px solid var(--focus);
+    color: var(--focus);
+}
+#restart-btn:hover {
+    background: var(--focus);
+    color: var(--base);
+}
+
+/* --- 8. SECURITY & OVERLAYS --- */
+#lockout-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Use the base color at high opacity */
+    background: rgba(26, 29, 35, 0.98);
+    color: white;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+.lockout-content {
+    max-width: 500px;
+    padding: var(--sp-4);
+}
+.lockout-content h1 {
+    font-family: var(--font-mono);
+    color: var(--warning); /* Use Amber */
+    font-size: 3rem;
+}
+.lockout-content p {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+#warning-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--warning);
+    color: var(--base); /* High contrast */
+    text-align: center;
+    padding: var(--sp-3);
+    z-index: 9000;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--base);
+}

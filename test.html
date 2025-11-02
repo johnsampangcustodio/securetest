@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Secure Test</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="container" id="test-container">
+            <header class="test-header">
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <div class="header-info">
+                    <span id="question-counter">Question 1/10</span>
+                    <span id="timer">Time Left: 60:00</span>
+                </div>
+            </header>
+
+            <main id="question-panel">
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container"></div>
+            </main>
+
+            <nav class="test-navigation">
+                <button id="prev-btn" disabled>Previous</button>
+                <button id="next-btn">Next</button>
+                <button id="submit-btn" class="hidden">Submit Test</button>
+            </nav>
+
+            <footer>
+                <p>
+                    Secure Exam | © 2025 SecureTest Pro | Powered by
+                    <span id="hidden-btn">J</span>ophia Cheenn
+                </p>
+            </footer>
+        </div>
+
+        <div id="lockout-overlay" class="hidden">
+            <div class="lockout-content">
+                <h1>Test Locked</h1>
+                <p id="lockout-message">
+                    You have been locked out for switching tabs.
+                </p>
+                <p>Your session has been terminated.</p>
+            </div>
+        </div>
+
+        <div id="warning-banner" class="hidden">
+            <p id="warning-message">Return to the tab immediately!</p>
+        </div>
+
+        <script src="js/questions.js"></script>
+        <script src="js/timer.js"></script>
+        <script src="js/security.js"></script>
+        <script src="js/navigation.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>
